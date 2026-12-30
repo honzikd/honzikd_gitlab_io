@@ -1,12 +1,38 @@
+/* GNOME Shell / Ubuntu (Yaru) inspired palette */
+:root {
+  --accent: #e95420;          /* Ubuntu orange */
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #242424;
+  --muted: #6b6b6b;
+  --border: #e6e6e6;
+  --menu-bg: #242424;           /* dark shell, like GNOME top bar */
+  --menu-text: #f2f2f2;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #1b1b1b;
+  --surface: #2b2b2b;
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --border: #3d3d3d;
+  --menu-bg: #111111;
+  --menu-text: #f2f2f2;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #f4f6f8;
-  color: #1c2733;
+  font-family: "Ubuntu", "Cantarell", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .layout {
@@ -14,20 +40,20 @@ body {
   min-height: 100vh;
 }
 
-/* Simple menu on the left */
+/* Sidebar styled like the GNOME Shell panel: dark in both themes */
 .menu {
-  width: 180px;
+  width: 220px;
   flex-shrink: 0;
-  background: #1c2733;
-  color: #e8edf2;
+  background: var(--menu-bg);
+  color: var(--menu-text);
   padding: 1.5rem 1rem;
-}
-
-.menu .logo {
-  width: 64px;
-  height: 64px;
-  display: block;
-  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: flex-start;
+  overflow-y: auto;
 }
 
 .menu ul {
@@ -37,38 +63,261 @@ body {
 }
 
 .menu li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .menu a {
-  color: #e8edf2;
+  display: block;
+  color: var(--menu-text);
   text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
 }
 
 .menu a:hover {
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .menu .lang {
-  margin-top: 2rem;
+  margin-top: auto;
+  padding: 0.75rem;
   font-size: 0.9rem;
-  color: #9aa7b4;
+  color: var(--muted);
 }
 
 .menu .lang a {
-  color: #9aa7b4;
+  display: inline;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  color: var(--menu-text);
+}
+
+.menu .lang a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu button {
+  margin-top: 0.75rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--menu-text);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.menu button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Top bar shown only on mobile: hamburger + quick theme icon (GNOME style) */
+.topbar {
+  display: none;
 }
 
 main {
   flex-grow: 1;
-  padding: 2rem 3rem;
-  max-width: 50rem;
+  min-width: 0;
+  padding: 2.5rem 3rem;
 }
 
-h1, h2 {
-  color: #2563eb;
+h1 {
+  font-weight: 600;
+  margin-top: 0;
 }
 
+h2 {
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 0;
+}
+
+/* Sub-sections (e.g. Cue #3/#4/#5) separated by a subtle line */
+section h3 {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--border);
+}
+
+section h3:first-of-type {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0.5rem;
+}
+
+.cue-specs {
+  color: var(--muted);
+  margin-top: -0.25rem;
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+}
+
+.cue-specs li {
+  margin-bottom: 0.25rem;
+}
+
+/* Sections as rounded "cards", GNOME style */
 section {
-  margin-bottom: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Cue photos: full-width panoramic strips (tago4-edit style), one per row */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: block;
+  transition: transform 0.15s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+}
+
+/* Lightbox overlay */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  z-index: 10;
+}
+
+#lightbox.visible {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 8px;
+}
+
+footer {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Mobile: sidebar hidden behind a shell-like toggle bar */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+  .menu {
+    width: 100%;
+    display: none;
+    position: static;
+    height: auto;
+  }
+  .menu.open {
+    display: flex;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--menu-bg);
+  }
+  .menu-toggle {
+    display: block;
+    flex-grow: 1;
+    padding: 0.75rem 1rem;
+    background: none;
+    color: var(--menu-text);
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+  }
+  .theme-icon {
+    background: none;
+    border: none;
+    color: var(--menu-text);
+    font-size: 1.2rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+  }
+  main {
+    padding: 1.5rem;
+  }
+}
+
+.contacts {
+  margin-top: 0.25rem;
+}
+
+.contacts li {
+  margin-bottom: 0.25rem;
+}
+
+/* Obfuscated e-mail links: look like links, mailto built by JS on click */
+a.email {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.contact-group {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 1rem 0 0.25rem;
+}
+
+.sold {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  outline: 1px solid rgba(255, 255, 255, 0.25);
+  vertical-align: -1px;
+  margin-right: 2px;
 }

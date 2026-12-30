@@ -7,45 +7,81 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="topbar">
+    <button id="menu-toggle" class="menu-toggle">☰ Menu</button>
+    <button class="theme-toggle theme-icon" type="button" aria-label="Přepnout tmavý režim">☾</button>
+  </div>
   <div class="layout">
     <nav class="menu">
-      <img class="logo" src="assets/logo.svg" alt="Logo">
       <ul>
         <li><a href="cs.html">Domů</a></li>
-        <li><a href="#o-mne">O mně</a></li>
-        <li><a href="#lorem">Lorem Ipsum</a></li>
+        <li><a href="#galerie">Karambolová tága</a></li>
+        <li><a href="#o-mne">O mně a kontakty</a></li>
       </ul>
-      <p class="lang">Jazyk: <a href="index.html">EN</a> | <a href="cs.html">CS</a></p>
+      <p class="lang"><a href="index.html"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#012169"/><path d="M0 0 L18 12 M18 0 L0 12" stroke="#fff" stroke-width="2.4"/><path d="M0 0 L18 12 M18 0 L0 12" stroke="#C8102E" stroke-width="1.1"/><path d="M9 0 V12 M0 6 H18" stroke="#fff" stroke-width="4"/><path d="M9 0 V12 M0 6 H18" stroke="#C8102E" stroke-width="2.2"/></svg> EN</a> | <a href="cs.html"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#fff"/><rect y="6" width="18" height="6" fill="#d7141a"/><path d="M0 0 L9 6 L0 12 Z" fill="#11457e"/></svg> CS</a></p>
+      <button class="theme-toggle" type="button" data-label-light="Tmavý režim" data-label-dark="Světlý režim">Tmavý režim</button>
     </nav>
     <main>
-      <h1>Vítejte na honzikd.eu</h1>
+      <section id="galerie">
+        <h2>Karambolová tága</h2>
+        <h3>Cue #3</h3>
+        <ul class="cue-specs">
+          <li>Hmotnost: 470 g</li>
+          <li>Závit VP2</li>
+          <li>kompatibilní s Longoni 3lobite</li>
+          <li>Materiály: jasan, bambus, palisandr a probarvená epoxidová pryskyřice</li>
+        </ul>
+        <div class="gallery">
+          <img src="assets/photos/PXL_20260714_064326639-EDIT.png" alt="Karambolová tága Cue #3 1" loading="lazy">
+          <img src="assets/photos/PXL_20260714_064332666-EDIT.png" alt="Karambolová tága Cue #3 2" loading="lazy">
+          <img src="assets/photos/PXL_20260714_064339507-EDIT.png" alt="Karambolová tága Cue #3 3" loading="lazy">
+        </div>
+        <h3>Cue #4 <span class="sold">SOLD</span></h3>
+        <ul class="cue-specs">
+          <li>Hmotnost: 520 g</li>
+          <li>Závit VP2</li>
+          <li>kompatibilní s Longoni 3lobite</li>
+          <li>Materiály: olše, zebrano, palisandr, javor a probarvená epoxidová pryskyřice</li>
+        </ul>
+        <div class="gallery">
+          <img src="assets/photos/tago4-edit.png" alt="Karambolová tága Cue #4 1" loading="lazy">
+        </div>
+        <h3>Cue #5</h3>
+        <ul class="cue-specs">
+          <li>Hmotnost: 470 g</li>
+          <li>Závit Predator</li>
+          <li>kompatibilní s Longoni 3lobite</li>
+          <li>Materiály: akácie, palisandr, olše a javor</li>
+        </ul>
+        <div class="gallery">
+          <img src="assets/photos/PXL_20261222_143854161-EDIT.png" alt="Karambolová tága Cue #5 1" loading="lazy">
+          <img src="assets/photos/PXL_20261222_143908016-EDIT.png" alt="Karambolová tága Cue #5 2" loading="lazy">
+        </div>
+      </section>
 
       <section id="o-mne">
-        <h2>O mně</h2>
-        <p>
-          Ahoj! Jsem honzikd. Toto je má osobní stránka hostovaná na GitHub Pages
-          na adrese <a href="https://honzikd.eu">honzikd.eu</a>. Pracuji mimo jiné
-          na projektech linuxového kernelu a vestavěných řadičů pro ARM64
-          notebooky.
-        </p>
-        <p>Tuto sekci uprav v souboru <code>cs.html</code>.</p>
+        <h2>O mně a kontakty</h2>
+        <img class="about-photo" src="assets/photos/something-like-title-photo-EDIT-v2-blur-muted-neutral.png" alt="titulní fotka honzikd.eu">
+        <p>Ahoj, jmenuji se Jan Dušek, narozen v roce 1985. V práci jsem Java vývojář, mám zkušenosti s Gradlem, Kotlinem a dalšími věcmi. V těchto dnech jsem nadšenec do LLM a už mnoho let používám Linux. Baví mě DIY projekty všeho druhu — 3D tisk, elektronika, práce se dřevem, a mnoho dalšího. Jsem velký fanoušek karambolu — sám hraju a poslední dobou vyrábím vlastní tága na míru.</p>
+        <p class="contact-group">Osobní a práce</p>
+        <ul class="contacts">
+          <li>Najdeš mě na: <a class="email" role="link" tabindex="0" data-user="honzikd" data-domain="gmail.com">honzikd [at] gmail [dot] com</a></li>
+          <li>Hrdý zaměstnanec <a href="https://usu.com" rel="noopener">USU.com</a> (pracovní e-mail: <a class="email" role="link" tabindex="0" data-user="jan.dusek" data-domain="usu.com">jan.dusek [at] usu [dot] com</a>)</li>
+          <li>GitHub: <a href="https://github.com/honzikd" rel="noopener">github.com/honzikd</a></li>
+          <li>Nebo mě najdeš ve <a href="https://discourse.ubuntu.com/t/ubuntu-concept-snapdragon-x-elite" rel="noopener">vlákně o Ubuntu na Snapdragon X Elite</a> na Ubuntu Discourse</li>
+        </ul>
+        <p class="contact-group">Karambol</p>
+        <ul class="contacts">
+          <li>Statistiky zápasů: <a href="https://ceskykarambol.jvg.cz/2026/hrac/5338-du%C5%A1ek-jan/" rel="noopener">ceskykarambol.jvg.cz — profil hráče</a></li>
+          <li>Kulečníkový klub Prostějov z.s.: <a href="https://www.facebook.com/BillardClub1" rel="noopener">Facebooková stránka</a></li>
+        </ul>
       </section>
 
-      <section id="lorem">
-        <h2>Lorem Ipsum</h2>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-          veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-          commodo consequat.
-        </p>
-        <p>
-          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-          dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-      </section>
+      <footer>© <span id="year"></span> honzikd.eu · Vytvořeno s pomocí <a href="https://mistral.ai" rel="noopener">Mistral</a> · Naposledy aktualizováno: <span id="updated"></span></footer>
     </main>
   </div>
+
+  <div id="lightbox"><img id="lightbox-img" src="" alt="Zvětšená fotka"></div>
+  <script src="script.js" defer></script>
 </body>
 </html>
