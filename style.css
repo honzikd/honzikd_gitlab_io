@@ -1,0 +1,74 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f6f8;
+  color: #1c2733;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Simple menu on the left */
+.menu {
+  width: 180px;
+  flex-shrink: 0;
+  background: #1c2733;
+  color: #e8edf2;
+  padding: 1.5rem 1rem;
+}
+
+.menu .logo {
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  margin-bottom: 0.5rem;
+}
+
+.menu a {
+  color: #e8edf2;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu .lang {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #9aa7b4;
+}
+
+.menu .lang a {
+  color: #9aa7b4;
+}
+
+main {
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  max-width: 50rem;
+}
+
+h1, h2 {
+  color: #2563eb;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
