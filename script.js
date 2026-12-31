@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     document.querySelectorAll('.gallery img').forEach(function (img) {
       img.addEventListener('click', function () {
-        lightboxImg.src = img.src;
+        lightboxImg.src = img.dataset.full || img.src;
         lightbox.classList.add('visible');
       });
     });
