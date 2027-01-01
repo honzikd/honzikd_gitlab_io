@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot vacuums — honzikd.eu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <button id="menu-toggle" class="menu-toggle">☰ Menu</button>
+    <button class="theme-toggle theme-icon" type="button" aria-label="Toggle dark mode">☾</button>
+  </div>
+  <div class="layout">
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vacuum.html">Robot vacuums</a></li>
+        <li><a href="index.html#gallery">Custom carom cues</a></li>
+        <li><a href="index.html#about">About Me and Contacts</a></li>
+      </ul>
+      <p class="lang"><a href="vacuum.html"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#012169"/><path d="M0 0 L18 12 M18 0 L0 12" stroke="#fff" stroke-width="2.4"/><path d="M0 0 L18 12 M18 0 L0 12" stroke="#C8102E" stroke-width="1.1"/><path d="M9 0 V12 M0 6 H18" stroke="#fff" stroke-width="4"/><path d="M9 0 V12 M0 6 H18" stroke="#C8102E" stroke-width="2.2"/></svg> EN</a></p>
+      <button class="theme-toggle" type="button" data-label-light="Dark mode" data-label-dark="Light mode">Dark mode</button>
+    </nav>
+    <main>
+      <section id="vacuums">
+        <h2>ABIR X6 Robot vacuums — fully local, no vendor cloud</h2>
+        <div class="gallery">
+          <img src="assets/photos/abir-x6-flash-rig-thumb.webp" width="1200" height="900" alt="Flashing rig — FTDI232 wired to the ESP-12S module from the vacuum, 3.3 V from a Raspberry Pi 4B" loading="lazy">
+        </div>
+        <p>We have two ABIR X6 robot vacuums at home, from AliExpress, bought like 6 years ago. Pretty neat devices, but unfortunately, the chinese friends stopped supporting their control via (rather weird) app called WeBack - so both showed "offline" in the app even though the hardware works just fine. Very inconvenient, one had to bend down to them and press a button, no scheduling which used to be a must for us - we share our home with two cats... After a while (actually ~two years), I decided it's time to solve that. So, with a great help of 'Le Mistral', I reverse-engineered the devices and now I'm able to run them and plan their runs fully locally.</p>
+        <p>What it took:</p>
+        <ul>
+          <li><strong>Custom firmware:</strong> the Wi-Fi and control module is an Ai-Thinker ESP-12S (ESP8266) plugged into a small carrier board, talking a proprietary UART protocol to the main board. I dumped the original 4 MB firmware with <em>esptool</em>, read over an FTDI232 USB-serial adapter (which I had to modify a little, because I no longer own the weird mini-usb cable or whatever that was), powered from a Raspberry Pi 4B as the FTDI232 cannot serve more than ~30 mA — the crazy rig in the photo, note the tweezers ensuring contact between the flash pin and GND.</li>
+          <li><strong>Cloud protocol:</strong> the vendor link was TLS + WebSocket on the WeBack/Grit platform, with RSA-only cipher suites and a fixed CA bundle — which is why the devices appeared "offline" after the servers started dropping them. I attempted to fake the vendor servers - some kind of man-in-the-middle (or better RaspberryPi-service-in-the-middle) approach, but was not successfull.</li>
+          <li>So, I replaced the module firmware with <a href="https://esphome.io" rel="noopener">ESPHome</a>, adapting the community ESPHome configurations for the Tesvor X500 and Mamibot vacuums (same ESP-12S module and UART protocol) to this ABIR X6. Pretty cool projects by the way! Now the robots can recieve OTA updates and other fancy stuff.</li>
+          <li><strong>Local control &amp; scheduling:</strong> a Python service on a Raspberry Pi talks to both vacuums over the ESPHome native API using the <em>aioesphomeapi</em> library — start, stop, dock, status and battery. Scheduled cleanings per robot, skip-next / run-now / stop / dock from a small web app on the home network, run history and alerts stored in SQLite, no crappy Android app, no data being sent somewhere. Pretty much everything I need right now. The robots are capable of creating maps of their work area, but that is out-of-scope for now. I consider it a great project for the next holiday season...</li>
+        </ul>
+        <p>So far so good - the robots are actually solid pieces of hardware, with easily servicable parts - I already had to replace a wheel motor and battery on one of them. I didn't feel it's time to throw them away, by this project, I guess the robots could serve us for another couple of years. :)</p>
+      </section>
+
+      <footer>© <span id="year"></span> honzikd.eu · Created with help of <a href="https://mistral.ai" rel="noopener">Mistral</a> · Last updated: <span id="updated"></span></footer>
+    </main>
+  </div>
+
+  <div id="lightbox"><img id="lightbox-img" src="" alt="Enlarged photo"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
