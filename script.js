@@ -60,6 +60,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Highlight the current page in the left menu (full-page links only,
+  // anchor links like "#gallery" are not marked)
+  var page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.menu ul a').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('#') === -1 && href.split('#')[0] === page) {
+      a.classList.add('active');
+    }
+  });
+
   // E-mail links: the mailto: address is assembled only on click, so the raw
   // HTML never contains a harvestable mailto: or plain address.
   document.querySelectorAll('a.email').forEach(function (a) {
