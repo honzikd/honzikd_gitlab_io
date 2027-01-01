@@ -1,0 +1,14 @@
+ABIR X6 Robot vacuums — fully local, no vendor cloud
+
+[photo: flashing rig — FTDI232 wired to the ESP-12S module from the vacuum, 3.3 V from a Raspberry Pi 4B]
+
+We have two ABIR X6 robot vacuums at home, from AliExpress, bought like 6 years ago. Pretty neat devices, but unfortunately, the chinese friends stopped supporting their control via (rather weird) app called WeBack - so both showed "offline" in the app even though the hardware works just fine. Very inconvenient, one had to bend down to them and press a button, no scheduling which used to be a must for us - we share our home with two cats... After a while (actually ~two years), I decided it's time to solve that. So, with a great help of 'Le Mistral', I reverse-engineered the devices and now I'm able to run them and plan their runs fully locally.
+
+What it took:
+
+- Custom firmware: the Wi-Fi and control module is an Ai-Thinker ESP-12S (ESP8266) plugged into a small carrier board, talking a proprietary UART protocol to the main board. I dumped the original 4 MB firmware with esptool, read over an FTDI232 USB-serial adapter (which I had to modify a little, because I no longer own the weird mini-usb cable or whatever that was), powered from a Raspberry Pi 4B as the FTDI232 cannot serve more than ~30 mA — the crazy rig in the photo, note the tweezers ensuring contact between the flash pin and GND.
+- Cloud protocol: the vendor link was TLS + WebSocket on the WeBack/Grit platform, with RSA-only cipher suites and a fixed CA bundle — which is why the devices appeared "offline" after the servers started dropping them. I attempted to fake the vendor servers - some kind of man-in-the-middle (or better RaspberryPi-service-in-the-middle) approach, but was not successfull.
+- So, I replaced the module firmware with ESPHome (https://esphome.io), adapting the community ESPHome configurations for the Tesvor X500 and Mamibot vacuums (same ESP-12S module and UART protocol) to this ABIR X6. Pretty cool projects by the way! Now the robots can recieve OTA updates and other fancy stuff.
+- Local control & scheduling: a Python service on a Raspberry Pi talks to both vacuums over the ESPHome native API using the aioesphomeapi library — start, stop, dock, status and battery. Scheduled cleanings per robot, skip-next / run-now / stop / dock from a small web app on the home network, run history and alerts stored in SQLite, no crappy Android app, no data being sent somewhere. Pretty much everything I need right now. The robots are capable of creating maps of their work area, but that is out-of-scope for now. I consider it a great project for the next holiday season...
+
+So far so good - the robots are actually solid pieces of hardware, with easily servicable parts - I already had to replace a wheel motor and battery on one of them. I didn't feel it's time to throw them away, by this project, I guess the robots could serve us for another couple of years. :)

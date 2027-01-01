@@ -322,8 +322,16 @@ a.email {
   margin-right: 2px;
 }
 
-/* vacuum page: roomier bullet list */
-#vacuums li {
+/* Reusable roomy bullet list (e.g. a "What it took" section) */
+ul.detail-list li {
   margin-bottom: 0.9em;
   line-height: 1.5;
+}
+
+/* Reusable "Projects used" links section */
+.project-links {
+  margin-top: 0.25rem;
+}
+.project-links li {
+  margin-bottom: 0.25rem;
 }
