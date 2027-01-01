@@ -60,15 +60,40 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Highlight the current page in the left menu (full-page links only,
-  // anchor links like "#gallery" are not marked)
+  // Highlight the current page/section in the left menu: full-page links by
+  // filename, anchor links (#gallery, #about) by URL hash / scroll position.
   var page = location.pathname.split('/').pop() || 'index.html';
+  var menuLinks = [];
   document.querySelectorAll('.menu ul a').forEach(function (a) {
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('#') === -1 && href.split('#')[0] === page) {
-      a.classList.add('active');
-    }
+    var i = href.indexOf('#');
+    var file = i >= 0 ? href.slice(0, i) : href;
+    var hash = i >= 0 ? href.slice(i) : null;
+    if (file === page || file === '') menuLinks.push({ a: a, hash: hash });
   });
+  function setActive(target) {
+    menuLinks.forEach(function (l) { l.a.classList.toggle('active', l === target); });
+  }
+  function spy() {
+    var target = null;
+    menuLinks.forEach(function (l) {
+      if (!l.hash) {
+        if (l.a.getAttribute('href') === page) target = target || l;
+      } else {
+        var el = document.querySelector(l.hash);
+        if (el && el.getBoundingClientRect().top <= 120) target = l;
+      }
+    });
+    if (location.hash) {
+      for (var k = 0; k < menuLinks.length; k++) {
+        if (menuLinks[k].hash === location.hash) { target = menuLinks[k]; break; }
+      }
+    }
+    setActive(target);
+  }
+  spy();
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('hashchange', spy);
 
   // E-mail links: the mailto: address is assembled only on click, so the raw
   // HTML never contains a harvestable mailto: or plain address.
