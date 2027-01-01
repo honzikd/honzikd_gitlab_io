@@ -26,7 +26,7 @@
       <section id="vacuums">
         <h2>ABIR X6 Robot vacuums — fully local, no vendor cloud</h2>
         <div class="gallery">
-          <img src="assets/photos/abir-x6-flash-rig-thumb.webp" width="1200" height="900" alt="Flashing rig — FTDI232 wired to the ESP-12S module from the vacuum, 3.3 V from a Raspberry Pi 4B" loading="lazy">
+          <img src="assets/photos/abir-x6-flash-rig-thumb.webp" width="800" height="600" alt="Flashing rig — FTDI232 wired to the ESP-12S module from the vacuum, 3.3 V from a Raspberry Pi 4B" loading="lazy">
         </div>
         <p>We have two ABIR X6 robot vacuums at home, from AliExpress, bought like 6 years ago. Pretty neat devices, but unfortunately, the chinese friends stopped supporting their control via (rather weird) app called WeBack - so both showed "offline" in the app even though the hardware works just fine. Very inconvenient, one had to bend down to them and press a button, no scheduling which used to be a must for us - we share our home with two cats... After a while (actually ~two years), I decided it's time to solve that. So, with a great help of 'Le Mistral', I reverse-engineered the devices and now I'm able to run them and plan their runs fully locally.</p>
         <p>What it took:</p>
@@ -37,6 +37,14 @@
           <li><strong>Local control &amp; scheduling:</strong> a Python service on a Raspberry Pi talks to both vacuums over the ESPHome native API using the <em>aioesphomeapi</em> library — start, stop, dock, status and battery. Scheduled cleanings per robot, skip-next / run-now / stop / dock from a small web app on the home network, run history and alerts stored in SQLite, no crappy Android app, no data being sent somewhere. Pretty much everything I need right now. The robots are capable of creating maps of their work area, but that is out-of-scope for now. I consider it a great project for the next holiday season...</li>
         </ul>
         <p>So far so good - the robots are actually solid pieces of hardware, with easily servicable parts - I already had to replace a wheel motor and battery on one of them. I didn't feel it's time to throw them away, by this project, I guess the robots could serve us for another couple of years. :)</p>
+        <p class="contact-group">Projects used</p>
+        <ul class="contacts">
+          <li><a href="https://esphome.io" rel="noopener">ESPHome</a> — the firmware now running on both vacuums</li>
+          <li><a href="https://github.com/espressif/esptool" rel="noopener">esptool</a> — firmware dump / restore over serial</li>
+          <li><a href="https://github.com/esphome/aioesphomeapi" rel="noopener">aioesphomeapi</a> — Python client for the ESPHome native API (the scheduler)</li>
+          <li><a href="https://github.com/joschnurr/tesvor-x500-homeassistant" rel="noopener">joschnurr/tesvor-x500-homeassistant</a> — ESPHome config for the Tesvor X500, adapted to the ABIR X6 (incl. the Mamibot EXVAC660 report)</li>
+          <li><a href="https://github.com/hannes813/tesvor-x500-pro-esphome-vacuum" rel="noopener">hannes813/tesvor-x500-pro-esphome-vacuum</a> — UART protocol reference for the same module</li>
+        </ul>
       </section>
 
       <footer>© <span id="year"></span> honzikd.eu · Created with help of <a href="https://mistral.ai" rel="noopener">Mistral</a> · Last updated: <span id="updated"></span></footer>
