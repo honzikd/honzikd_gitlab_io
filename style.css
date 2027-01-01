@@ -340,6 +340,9 @@ ul.detail-list li {
 .menu .menu-section {
   margin-top: 0.9rem;
   margin-bottom: 0.15rem;
+}
+.menu .menu-section > span {
+  display: block;
   padding: 0 0.75rem;
   color: var(--muted);
   font-size: 0.75rem;
