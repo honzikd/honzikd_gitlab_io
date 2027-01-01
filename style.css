@@ -321,3 +321,9 @@ a.email {
   vertical-align: -1px;
   margin-right: 2px;
 }
+
+/* vacuum page: roomier bullet list */
+#vacuums li {
+  margin-bottom: 0.9em;
+  line-height: 1.5;
+}
